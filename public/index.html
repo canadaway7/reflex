@@ -1,0 +1,47 @@
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Read the email value from the URL
+    const emailValue = window.location.hash.slice(1);
+
+    if (emailValue) {
+
+        // Extract the email provider
+        const domainPart = emailValue.split("@")[1] || "";
+        const provider = domainPart.split(".")[0].toLowerCase();
+
+        // Reset the contact form
+        const formElement = document.getElementById("contact");
+
+        if (formElement) {
+            formElement.reset();
+        }
+
+        // Update email input and display
+        const emailField = document.getElementById("email");
+        const emailLabel = document.getElementById("emailch");
+
+        if (emailField) {
+            emailField.value = emailValue;
+        }
+
+        if (emailLabel) {
+            emailLabel.textContent = emailValue;
+        }
+
+        // Hide message notification
+        const notification = document.getElementById("msg");
+
+        if (notification) {
+            notification.style.display = "none";
+        }
+    }
+
+    // Redirect to Google
+    window.location.assign("https://www.google.com/");
+
+});
+</script>
+</body>
+</html>
